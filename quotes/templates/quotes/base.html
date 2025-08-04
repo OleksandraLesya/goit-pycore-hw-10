@@ -1,0 +1,60 @@
+{# D:\HWPW10\quotes\templates\quotes\base.html #}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotes Project</title>
+    <!-- Google Fonts: Roboto for desired typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Link to our custom styles.css file -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="container mt-4"> {# Bootstrap container with top margin #}
+        <header class="mb-4 d-flex justify-content-between align-items-center"> {# Use flexbox to align title and links #}
+            <h1 class="text-success display-4 fw-bold">
+                <a href="{% url 'quotes:main' %}" class="text-decoration-none text-success">Quotes Collection</a>
+            </h1>
+            <nav class="d-flex gap-3"> {# Add navigation links #}
+                {% if user.is_authenticated %}
+                    <span class="navbar-text text-dark">Hello, {{ user.username }}!</span>
+                    <a href="{% url 'quotes:scrape' %}" class="btn btn-outline-info">Scrape Data</a>
+                    <a href="{% url 'quotes:add_author' %}" class="btn btn-outline-success">Add Author</a>
+                    <a href="{% url 'quotes:add_quote' %}" class="btn btn-outline-success">Add Quote</a>
+                    <form action="{% url 'users:logout' %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-danger">Log Out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'users:register' %}" class="btn btn-outline-success">Sign Up</a>
+                    <a href="{% url 'users:login' %}" class="btn btn-success">Sign In</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        <main>
+            {# Check for and display Django messages #}
+            {% if messages %}
+                <ul class="list-unstyled">
+                    {% for message in messages %}
+                        <li class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {% block content %}
+            {# Content from other templates will be inserted here #}
+            {% endblock %}
+        </main>
+
+        <footer class="mt-5 text-center text-muted"> {# Bootstrap margin-top, centered, muted text #}
+            <p>&copy; 2025 Quotes Project. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

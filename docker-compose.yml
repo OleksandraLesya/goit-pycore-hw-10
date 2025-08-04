@@ -1,0 +1,23 @@
+services:
+  # Database service (PostgreSQL)
+  db:
+    image: postgres:16.3-alpine3.20 # Use a specific, stable PostgreSQL image based on Alpine Linux
+    container_name: hw10-postgres # A descriptive name for the database container
+    ports:
+      - "5432:5432" # Map port 5432 on the host to port 5432 inside the container
+    environment:
+      POSTGRES_DB: postgres # Default database name for PostgreSQL
+      POSTGRES_USER: postgres # Default user for PostgreSQL
+      POSTGRES_PASSWORD: LesyaGoIT_HWPW10 # Your chosen password for the PostgreSQL user
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Mount a named volume for persistent data storage
+    healthcheck: # Define a health check to ensure the database is ready
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"] # Command to check database readiness
+      interval: 5s # Check every 5 seconds
+      timeout: 5s # Timeout after 5 seconds
+      retries: 5 # Retry up to 5 times before marking as unhealthy
+    restart: unless-stopped # Automatically restart the container unless explicitly stopped
+
+# Define named volumes for data persistence
+volumes:
+  postgres_data: # This volume will store PostgreSQL data

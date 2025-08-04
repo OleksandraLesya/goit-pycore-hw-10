@@ -1,0 +1,71 @@
+
+
+{% extends "quotes/base.html" %}
+
+{% block content %}
+<div class="row">
+    {# Main content area for quotes #}
+    <div class="col-lg-8">
+        <h1 class="mb-4">Famous Quotes</h1>
+
+        <!-- Loop through quotes on the current page -->
+        {% for quote in page_obj %}
+            <div class="quote-card card mb-3">
+                <div class="card-body">
+                    <p class="quote-text card-text">"{{ quote.quote }}"</p>
+                    <p class="quote-author card-subtitle mb-2 text-muted">
+                        — <a href="{% url 'quotes:author_details' quote.author.id %}" class="author-link text-success text-decoration-none">{{ quote.author.fullname }}</a>
+                    </p>
+                    <div class="quote-tags">
+                        {% for tag in quote.tags.all %}
+                            {# Reverted the tag style to the original one that uses custom CSS #}
+                            <a href="{% url 'quotes:tag_quotes' tag.name %}" class="tag-link">{{ tag.name }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+
+        <!-- Pagination controls -->
+        <div class="pagination d-flex justify-content-center my-4">
+            <nav>
+                <ul class="pagination">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item"><a class="page-link" href="?page=1">First</a></li>
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+                    {% endif %}
+
+                    <!-- Display current page number and surrounding pages -->
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    {# Sidebar for top tags #}
+    <div class="col-lg-4">
+        <div class="card p-3 mb-4">
+            <h2 class="card-title text-center text-success">Top Ten Tags</h2>
+            <div class="card-body">
+                {% for tag in top_tags %}
+                    <a href="{% url 'quotes:tag_quotes' tag.name %}" class="badge bg-success text-white text-decoration-none me-1 mb-1 p-2 fs-6">
+                        {{ tag.name }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

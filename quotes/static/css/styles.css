@@ -1,0 +1,226 @@
+/* D:\HWPW10\static\css\styles.css */
+
+/* General styles for the page body */
+body {
+  font-family: 'Roboto', sans-serif; /* Using Roboto as per HW8, will need to add link in HTML */
+  margin: 0;
+  padding: 0;
+  background-color: #eef2f7; /* Light background */
+  color: #333; /* Dark text */
+  line-height: 1.6;
+}
+
+/* Container for centering content */
+.container {
+  max-width: 1200px; /* Wider container */
+  margin: 30px auto; /* Top/bottom margin, auto for left/right centering */
+  padding: 20px;
+  background-color: #fff; /* White background for the main content area */
+  border-radius: 12px; /* Rounded corners for the container */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Soft shadow */
+}
+
+/* Main Heading (H1) */
+h1 {
+  text-align: center;
+  color: #0A4F0A; /* Dark green color for heading */
+  margin-bottom: 40px;
+  font-size: 2.5em; /* Larger font size */
+  font-weight: 900; /* Extra bold */
+  position: relative;
+}
+
+/* Underline effect for H1 */
+h1::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background-color: #0A4F0A;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Styles for the "Add Author" and "Add Quote" buttons */
+.add-buttons {
+  text-align: right; /* Align buttons to the right */
+  margin-bottom: 30px; /* Space below buttons */
+}
+
+.add-buttons a {
+  display: inline-block;
+  padding: 12px 25px;
+  margin-left: 10px; /* Margin between buttons */
+  background-color: #2E8B57; /* Green background for buttons */
+  color: white;
+  text-decoration: none;
+  border-radius: 0; /* Square corners as per HW8 filter buttons */
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3); /* Blueish shadow */
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.add-buttons a:hover {
+  background-color: #246B42; /* Darker green on hover */
+  transform: translateY(-2px); /* Slight lift effect */
+  box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+}
+
+/* Styling for quote cards - adapted from table rows */
+.quote-card {
+  background-color: white; /* White background for quote cards */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Soft shadow */
+  border-radius: 12px; /* Rounded corners */
+  overflow: hidden; /* Ensures shadow/border radius work correctly */
+  border: 1px solid #ccc; /* Light grey border */
+  margin: 8px auto; /* Vertical margin, auto for horizontal centering */
+  padding: 15px 20px; /* Padding inside the card */
+  display: flex; /* Use flexbox for layout */
+  flex-direction: column; /* Stack items vertically */
+}
+
+/* Quote text style */
+.quote-text {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    font-style: italic;
+    color: #495057; /* Darker grey for quote text */
+}
+
+/* Author name style */
+.quote-author {
+    text-align: right;
+    font-weight: bold;
+    color: #0A4F0A; /* Dark green for author name */
+    margin-bottom: 10px;
+}
+
+/* Tags container */
+.quote-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px; /* Space between tags */
+    margin-top: 10px;
+}
+
+/* Individual tag style */
+.tag-link {
+    background-color: #f0f4f8; /* Light grey background for tags */
+    color: #495057; /* Darker text for tags */
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.85em;
+    transition: background-color 0.3s ease;
+}
+
+.tag-link:hover {
+    background-color: #e0e6ed; /* Slightly darker on hover */
+}
+
+/* Pagination styles - adapted from HW8 filter buttons */
+.pagination {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.pagination a, .pagination span {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 0 5px;
+  background-color: #2E8B57;
+  color: white;
+  text-decoration: none;
+  border-radius: 0;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pagination a:hover {
+  background-color: #246B42;
+  transform: translateY(-2px);
+}
+
+.pagination span.current-page {
+  background-color: #0A4F0A; /* Darker green for current page */
+  font-weight: bold;
+}
+
+/* Back link style for detail pages */
+.back-link {
+    display: inline-block;
+    padding: 12px 25px;
+    margin-top: 20px;
+    background-color: #2E8B57;
+    color: white;
+    text-decoration: none;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.back-link:hover {
+    background-color: #246B42;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+}
+
+/* Author detail page specific styles */
+.author-detail-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.author-detail-card h2 {
+    color: #0A4F0A;
+    font-size: 2em;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.author-detail-card p {
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.author-detail-card p strong {
+    color: #333;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container {
+    margin: 15px;
+    padding: 15px;
+  }
+  h1 {
+    font-size: 2em;
+    margin-bottom: 30px;
+  }
+  .add-buttons {
+    text-align: center; /* Center buttons on mobile */
+  }
+  .add-buttons a {
+    margin: 5px;
+    width: calc(50% - 10px); /* Make buttons take half width */
+    box-sizing: border-box; /* Include padding/border in width */
+  }
+  .quote-card {
+    padding: 15px;
+  }
+  .pagination a, .pagination span {
+    padding: 8px 15px;
+    margin: 3px;
+    font-size: 0.9em;
+  }
+}

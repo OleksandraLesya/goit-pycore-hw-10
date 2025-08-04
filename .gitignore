@@ -1,0 +1,21 @@
+Python
+pycache/
+*.pyc
+
+Virtual Environment
+.venv/
+venv/
+env/
+
+IDE files (e.g., PyCharm)
+.idea/
+*.iml
+
+Database
+db.sqlite3
+
+Local settings
+hwpw10/local_settings.py
+
+Sensitive data
+.env

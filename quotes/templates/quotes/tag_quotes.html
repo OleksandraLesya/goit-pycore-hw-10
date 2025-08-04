@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotes with tag: {{ tag.name }}</title>
+    <!-- Google Fonts: Roboto for desired typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Link to our custom styles.css file -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Quotes with Tag: "{{ tag.name }}"</h1>
+
+        {% if quotes %}
+            {% for quote in quotes %}
+                <div class="quote-card">
+                    <p class="quote-text">"{{ quote.quote }}"</p>
+                    <p class="quote-author">
+                        — <a href="{% url 'quotes:author_details' quote.author.id %}" class="author-link">{{ quote.author.fullname }}</a>
+                    </p>
+                    <div class="quote-tags">
+                        {% for q_tag in quote.tags.all %}
+                            <a href="{% url 'quotes:tag_quotes' q_tag.name %}" class="tag-link">{{ q_tag.name }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No quotes found with this tag.</p>
+        {% endif %}
+
+        <div class="text-center">
+            <a href="{% url 'quotes:main' %}" class="back-link">&larr; Back to all quotes</a>
+        </div>
+    </div>
+</body>
+</html>
