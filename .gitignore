@@ -14,6 +14,10 @@ IDE files (e.g., PyCharm)
 Database
 db.sqlite3
 
+Django
+media/
+static/
+
 Local settings
 hwpw10/local_settings.py
 
